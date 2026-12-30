@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Weather Conditions</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(135deg, #b8d9ff, #e5d5ff);
+    text-align: center;
+    padding: 30px;
+}
+
+.container {
+    background: white;
+    max-width: 400px;
+    margin: auto;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 4px 10px #aaa;
+}
+
+h1 {
+    color: #5542a5;
+}
+
+input {
+    padding: 12px;
+    width: 65%;
+    border: 1px solid #aaa;
+    border-radius: 8px;
+}
+
+button {
+    padding: 12px;
+    background: #5542a5;
+    color: white;
+    border: none;
+    border-radius: 8px;
+}
+
+.weather {
+    margin-top: 25px;
+    background: #eeeaff;
+    padding: 15px;
+    border-radius: 12px;
+}
+
+h2 {
+    color: #5542a5;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Weather Conditions</h1>
+<p>Check Your City Weather</p>
+
+<input type="text" id="city"
+placeholder="Enter City Name">
+
+<button onclick="showWeather()">
+Search
+</button>
+
+<div class="weather" id="result">
+<h2>🌤️ Weather Report</h2>
+<p>Search a city to see weather details</p>
+</div>
+
+</div>
+
+<script>
+function showWeather() {
+
+let city = document.getElementById("city").value;
+
+if(city === "") {
+    alert("Please enter city name");
+    return;
+}
+
+document.getElementById("result").innerHTML = `
+<h2>🌤️ ${city}</h2>
+<h1>30°C</h1>
+<p>Weather: Partly Cloudy</p>
+<p>Humidity: 65%</p>
+<p>Wind Speed: 12 km/h</p>
+`;
+}
+</script>
+
+</body>
+</html>
